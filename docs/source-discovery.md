@@ -23,3 +23,21 @@ The paths below are discovery candidates. The references describe standard forma
 Request the title, author if known, canonical URL, publication or revision date if available, stable post or export ID, and scope of permitted use. Record the date received or accessed and assign a private source ID. For an export without a platform ID, assign a local item ID and version. Confirm whether the text may be retained, quoted or shared with a model separately. A public link alone does not grant all three permissions.
 
 Respect site terms, robots directives and rate limits. Stop on a denial or challenge. Do not switch proxies, impersonate users or reuse credentials. If access or permission remains unclear, record **block**. A synthetic rehearsal cannot satisfy the [acceptance criteria](research-protocol.md#acceptance-criteria).
+
+## Private snapshot
+
+Before using a real article in Stage 0, obtain permission to retain a fixed copy for verification. If that permission is absent, stop. Record the metadata above, permission evidence, authorized readers and retention deadline in the [private record](experiment-record.md).
+
+1. Preserve the exact approved snapshot or export bytes as an immutable version in private storage outside the checkout. Use a write-protected original with version history. Assign a source ID and version. Keep any later edits as new versions.
+2. Derive one Portuguese passage once. Preserve headings and paragraph boundaries, add stable paragraph identifiers and document extraction, encoding and any formatting changes. Freeze the exact numbered passage supplied to every role as a second file. Map each locator back to the original.
+3. Compute a SHA-256 digest of each file as bytes. Record the two 64-character hexadecimal digests with their respective versions. A digest detects a change relative to the recorded copy. It cannot establish authorship or permission.
+4. Before distribution and again at review, recompute both hashes against the original private manifest, check permissions and resolve each locator. On mismatch, missing evidence or expired permission, block use. Preserve the expected digest while investigating. A changed input requires a new version and trial.
+
+For example, in a private Linux directory with the two files named as below, create the manifest once. Preserve it separately from editable copies. The second command verifies both files against that manifest.
+
+```sh
+sha256sum -- snapshot.bin passage.txt > SHA256SUMS
+sha256sum --check SHA256SUMS
+```
+
+Keep the files, manifest, filled prompts and completed record private. Follow the authorized retention deadline. Public edits never silently replace a trial's evidence.

@@ -4,24 +4,32 @@
 
 ## English
 
-An experimental multi-agent laboratory for philosophical research, artificial agency, and sociotechnical coordination, powered by Paperclip and Codex.
+An experimental laboratory for philosophical research, artificial agency and sociotechnical coordination.
 
-**Status** — Design stage. This repository contains the research plan and architecture. No agents are running.
+**Research question** — Can a multi-agent organization interpret, challenge and reconstruct philosophical arguments in a grounded, traceable and intellectually relevant manner?
 
-Our first experiment asks whether a separate critic helps a reader distinguish an author's argument from the reader's own assumptions. A human selects one passage from [Reflexões do Filósofo](https://reflexoesdofilosofo.blog.br/). The reader reconstructs the argument, the critic challenges one inference, and a human checks both readings against the original. Unresolved disagreements stay in the record.
+**First experiment** — Does a separate critic help a reader distinguish the author's argument from the reader's assumptions? On one Portuguese passage from [Reflexões do Filósofo](https://reflexoesdofilosofo.blog.br/), compare the original reconstruction with two revisions, one after self-critique and one after independent criticism. A human scores all three before making corrections. This exploratory comparison cannot establish causation or general superiority.
 
-To run the manual trial, [find a permitted source](docs/source-discovery.md), follow the [research protocol](docs/research-protocol.md) and check the [acceptance criteria](docs/research-protocol.md#acceptance-criteria).
+**Status** — Design only. [Stage 0](docs/roadmap.md#stage-0) validates the method by hand before installing [Paperclip](https://github.com/luquissak/paperclip) or running Codex. No experiment has been conducted.
 
-The proposed automated version uses [Paperclip](https://github.com/luquissak/paperclip) to assign work and the local Codex adapter to run each role. See the [MVP roadmap](docs/roadmap.md), [arc42 architecture](docs/architecture.md) and [contributor guidance](AGENTS.md).
+1. [Verify source rights and freeze the passage](docs/source-discovery.md#private-snapshot).
+2. Follow the [protocol](docs/research-protocol.md) with the [Portuguese prompts](docs/agent-prompts.md).
+3. Use the [human rubric](docs/evaluation-rubric.md) and keep a completed copy of the [record template](docs/experiment-record.md) private.
+
+See the [MVP roadmap](docs/roadmap.md), [arc42 architecture](docs/architecture.md) and [contributor guidance](AGENTS.md).
 
 ## Português
 
-Um laboratório experimental de múltiplos agentes para pesquisa filosófica, agência artificial e coordenação sociotécnica, com Paperclip e Codex.
+Um laboratório experimental de pesquisa filosófica, agência artificial e coordenação sociotécnica.
 
-**Situação** — Em fase de concepção. Este repositório contém o plano de pesquisa e a arquitetura. Nenhum agente está em execução.
+**Pergunta de pesquisa** — Uma organização multiagente consegue interpretar, questionar e reconstruir argumentos filosóficos de maneira fundamentada, rastreável e intelectualmente relevante?
 
-Nosso primeiro experimento investiga se a participação de um crítico ajuda o leitor a distinguir o argumento do autor de suas próprias suposições. Uma pessoa seleciona um trecho de [Reflexões do Filósofo](https://reflexoesdofilosofo.blog.br/). O leitor reconstrói o argumento, o crítico questiona uma inferência e uma pessoa confere as duas leituras à luz do original. As divergências em aberto ficam registradas.
+**Primeiro experimento** — Um crítico independente ajuda o leitor a distinguir o argumento do autor das próprias suposições? A partir de um único trecho em português de [Reflexões do Filósofo](https://reflexoesdofilosofo.blog.br/), compare a reconstrução inicial com duas revisões, uma após a autocrítica e outra após a crítica independente. Uma pessoa avalia as três versões antes de fazer correções. Essa comparação exploratória não permite estabelecer causalidade nem superioridade geral.
 
-Para realizar o experimento manualmente, [selecione uma fonte com uso permitido](docs/source-discovery.md), siga o [protocolo de pesquisa](docs/research-protocol.md) e confira os [critérios de aceitação](docs/research-protocol.md#acceptance-criteria).
+**Situação** — Em fase de concepção. A [Etapa 0](docs/roadmap.md#stage-0) valida o método manualmente antes de instalar o [Paperclip](https://github.com/luquissak/paperclip) ou executar o Codex. Nenhum experimento foi realizado.
 
-Na versão automatizada proposta, o [Paperclip](https://github.com/luquissak/paperclip) distribui as tarefas e o adaptador local do Codex executa cada papel. Consulte o [roteiro do MVP](docs/roadmap.md), a [arquitetura arc42](docs/architecture.md) e as [orientações para colaboradores](AGENTS.md). Os documentos de apoio estão em inglês.
+1. [Verifique os direitos de uso e preserve uma cópia do trecho](docs/source-discovery.md#private-snapshot).
+2. Siga o [protocolo](docs/research-protocol.md) com as [instruções em português](docs/agent-prompts.md).
+3. Use a [rubrica de avaliação humana](docs/evaluation-rubric.md) e mantenha em sigilo a cópia preenchida do [modelo de registro](docs/experiment-record.md).
+
+Consulte o [roteiro do MVP](docs/roadmap.md), a [arquitetura arc42](docs/architecture.md) e as [orientações para colaboradores](AGENTS.md). Os documentos de apoio estão em inglês.

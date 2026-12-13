@@ -1,20 +1,37 @@
 # MVP roadmap
 
-The first unit of research is one argument in a Portuguese-language post. Keep the source language throughout the trial. Add translations only after review.
+The pilot concerns one philosophical argument in Portuguese. Keep the research method and the later orchestration study separate. No stage has been completed. Defer retrieval-augmented generation (RAG), MCP, vector databases, bulk ingestion, scheduling and automatic publication. No paid infrastructure is planned.
 
-## Manual trial
+## Stage 0
 
-Use the [source guide](source-discovery.md) to select a passage and the [research protocol](research-protocol.md) to record the reader's argument, the critic's objection and a human decision. Keep the original reading for comparison.
+**Manual protocol validation comes before installing Paperclip.** No agents, model calls, orchestration software or credentials. The goal is to find flaws in the method, including ambiguous instructions, irreproducible citations and mistaken attribution of human corrections.
 
-Advance when the reviewer confirms all [acceptance criteria](research-protocol.md#acceptance-criteria). If the source is inaccessible, record the blocker and use a clearly labeled invented passage only to test the procedure.
+1. Rehearse a missing-input case. Withhold the passage or its permission evidence. The operator must record a block before handing anything to a reader. A synthetic rehearsal alone cannot complete this stage.
+2. With one authorized article, [freeze the evidence](source-discovery.md#private-snapshot). Copy the [blank record](experiment-record.md) privately. Register roles, limits and the order of work.
+3. Have people use the [Portuguese prompts](agent-prompts.md) and [protocol](research-protocol.md) to produce one baseline, self-critique and revision, and independent critique and revision. Use a clock and separate files. Log ambiguity, carryover and handoff problems.
+4. Have a human apply the [rubric](evaluation-rubric.md) before editing. Retain the scores, adjudication and final reading separately. Have a second person reconstruct the evidence trail.
 
-## Incremental delivery
+**Exit decision.** A human records advance or hold, date and rationale. Advance only if the missing-input test stopped correctly, the real trial meets all [acceptance criteria](research-protocol.md#acceptance-criteria) and no unresolved procedural defect prevents repetition. On hold, correct the method and repeat under a new ID. Progress does not depend on which reading scored higher. Approval to advance permits planning a local installation. Automated runs require separate authorization.
 
-| Stage | Deliverable | Evidence required to advance |
+## Later stages
+
+| Stage | Separate question | Evidence required to advance |
 | --- | --- | --- |
-| 1 · Local rehearsal | One Paperclip project, two manually assigned issues and a human reviewer using the manual record | The reviewer can follow the handoff and stop a missing-source case before execution. |
-| 2 · Reader | One manually triggered Codex run on an approved passage | The issue links to a reconstruction, run ID and usage record. A failed run leaves the issue open. |
-| 3 · Critic | A separate Codex agent receives the frozen baseline and passage | The critique identifies a premise by number. A human records a decision without overwriting the baseline. |
-| 4 · Evaluation | Repeat on three posts and compare each baseline with its reviewed version | Report unsupported attributions before and after, unresolved objections, review minutes and usage per post. Decide whether the additional review is worth its cost. |
+| 1 · Local rehearsal | Can the unmodified Paperclip installation represent the handoffs and enforce controls? | After Stage 0 sign-off, use isolated synthetic tasks, manual assignment and no model calls. Verify the missing-input stop, branch isolation, version recovery and every [negative test](preflight.md). Hold on any uncertainty. |
+| 2 · Orchestration pilot | Can Paperclip and Codex preserve the protocol through execution? | With separate human authorization, start a new trial. Use a fresh baseline and matched S and I branches. Link private outputs to attempts, document runtime failures and costs, and require the same human review. Never reuse a manual reading as the automated control. |
+| 3 · Feasibility across three posts | Can the team repeat the procedure within the approved limits? | Apply the same protocol to three authorized posts in total. Report completion, stops, review effort, disagreements, resource use and per-post comparisons. Document protocol changes and avoid pooling incompatible trials. |
 
-Before stage 2, verify Codex credentials, data handling and an explicit usage limit. Local execution may still incur model charges. Keep scheduling, bulk ingestion and automatic publication out of the MVP.
+Keep method defects, runtime failures and philosophical disagreements in separate columns of the feasibility report. Three posts can demonstrate feasibility only. They cannot establish statistical superiority or isolate the effect of adding an agent.
+
+## How PR #1 informed the design
+
+The [review summary](https://github.com/luquissak/philosophia-agentica/pull/1#pullrequestreview-6321538460) distinguishes the long-term question from this exploratory pilot.
+
+| Original comment | Response in PA-003 |
+| --- | --- |
+| [Research scope](https://github.com/luquissak/philosophia-agentica/pull/1#discussion_r4905629695) | The [bilingual introduction](../README.md) states the broad question and the narrower pilot separately. |
+| [Human contributions](https://github.com/luquissak/philosophia-agentica/pull/1#discussion_r4905629700) | The [record](experiment-record.md) keeps baseline, objections, revisions, scores, adjudication and human edits distinct. |
+| [Matched comparison](https://github.com/luquissak/philosophia-agentica/pull/1#discussion_r4905629705) | The [conditions](research-protocol.md#conditions) share inputs and pair the budgets. One [rubric](evaluation-rubric.md) evaluates all readings before correction. |
+| [Runtime safeguards](https://github.com/luquissak/philosophia-agentica/pull/1#discussion_r4905629708) | The [preflight](preflight.md) requires pinned versions and observed negative-test results before automation. |
+| [Source reproducibility](https://github.com/luquissak/philosophia-agentica/pull/1#discussion_r4905629713) | The [snapshot procedure](source-discovery.md#private-snapshot) binds private source and passage versions to SHA-256 digests. |
+| [Manual validation](https://github.com/luquissak/philosophia-agentica/pull/1#discussion_r4905629715) | [Stage 0](#stage-0) gates installation. Orchestration receives a separate trial and three posts address feasibility only. |
