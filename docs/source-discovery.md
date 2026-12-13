@@ -1,0 +1,25 @@
+# Finding a passage from Reflexões do Filósofo
+
+**Recommended first step** — Use one public post that a human can lawfully read and verify, or request a single authorized export from the publisher. Keep the material private. The [first experiment](research-protocol.md) needs one argument with enough context to check the inference.
+
+## What we could verify
+
+On 2026-12-13 the cloud proxy denied the HTTPS connection to [the blog](https://reflexoesdofilosofo.blog.br/). The initial homepage check and the PA-002 checks of `/robots.txt`, `/feed/`, `/sitemap.xml` and `/wp-json/` all returned **403 during CONNECT**. No HTTP response from the site reached this workspace. The publisher's policy, platform, endpoints and article contents remain unknown. No post or export was obtained.
+
+The paths below are discovery candidates. The references describe standard formats and platform features. They do not establish which services this blog runs.
+
+## Options and limits
+
+| Route | How to verify with permitted access | Limits for research |
+| --- | --- | --- |
+| Public article | Follow a link provided by the publisher. Check the title, author if shown, canonical URL and paragraph in context. | Edits can move a locator. Record the access date and recheck the cited version. |
+| RSS or Atom | Look for a subscription link or an HTML `rel="alternate"` link of type `application/rss+xml` or `application/atom+xml`. Verify a post entry and its permalink. [WordPress feed examples](https://developer.wordpress.org/advanced-administration/wordpress/feeds/) include multiple feed types. | A comments feed, excerpt or recent-only list may omit the argument. Confirm wording against the article or authorized copy. |
+| Sitemap | Check the publisher's `Sitemap` entry in `robots.txt` or a linked [sitemap or index](https://www.sitemaps.org/protocol.html). Use a post's `<loc>` to find the article. | An index may point to more sitemaps. A URL and optional modification date provide neither the argument nor permission to reuse it. |
+| Public API | Check the site's published API links and documentation. If WordPress is confirmed and the public index advertises the [posts route](https://developer.wordpress.org/rest-api/reference/posts/), request one known published post by ID at `/wp-json/wp/v2/posts/{id}`. | The route may be disabled or fields truncated. Match the permalink, modification date and rendered text. Stop if authentication is required. |
+| Manual export | Ask the publisher for one approved post as plain text or Markdown with headings and paragraph breaks intact. A site administrator can select material from [WordPress Tools → Export](https://wordpress.org/documentation/article/tools-export-screen/) or a [Blogger backup](https://support.google.com/blogger/answer/41387?hl=en), if applicable. | Full archives may include private drafts, comments, user data or unrelated posts. Have the administrator extract and redact the chosen item before sharing. No administrator access is needed by the lab. |
+
+## Handoff to the reviewer
+
+Request the title, author if known, canonical URL, publication or revision date if available, stable post or export ID, and scope of permitted use. Record the date received or accessed and assign a private source ID. For an export without a platform ID, assign a local item ID and version. Confirm whether the text may be retained, quoted or shared with a model separately. A public link alone does not grant all three permissions.
+
+Respect site terms, robots directives and rate limits. Stop on a denial or challenge. Do not switch proxies, impersonate users or reuse credentials. If access or permission remains unclear, record **block**. A synthetic rehearsal cannot satisfy the [acceptance criteria](research-protocol.md#acceptance-criteria).
