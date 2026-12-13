@@ -33,14 +33,16 @@ The proposed research record is a private Markdown file. A researcher maintains 
 
 ## 6. Runtime view
 
-1. The researcher checks access and assigns a source ID. Missing text blocks the issue.
+1. The researcher checks [access and permitted use](source-discovery.md) and assigns a source ID. Missing text blocks the issue.
 2. A reader heartbeat produces numbered premises and a conclusion. The researcher saves a baseline with the run ID.
 3. The researcher opens the critic issue with the baseline and source. The critic returns an objection tied to a premise and an alternative interpretation.
-4. A reviewer checks the original and records a disposition. A revision creates a new version linked to the previous one. A timeout leaves the attempt incomplete and requires review before retry.
+4. A human reviewer checks the original against the [acceptance criteria](research-protocol.md#acceptance-criteria) and records a disposition. A revision creates a new version linked to the previous one. A timeout leaves the attempt incomplete and requires review before retry.
 
 ## 7. Deployment view
 
 One workstation hosts the browser, loopback-only Paperclip server, embedded PostgreSQL and Codex CLI. Use a separate scratch directory for each role. Keep the Paperclip checkout outside both. The CLI may transmit inputs to a remote model provider. Confirm authentication, permitted data and spending limits before any model call.
+
+**Preflight for the proposed CLI deployment.** At the reviewed revision, the [adapter policy](https://github.com/luquissak/paperclip/blob/ca11d3f78d18b23a79a599968707d2b67fe44d58/packages/adapters/codex-local/src/index.ts#L20-L41) can bypass approvals and sandboxing by default. Explicitly set `dangerouslyBypassApprovalsAndSandbox` to `false` for each role. The [CLI argument builder](https://github.com/luquissak/paperclip/blob/ca11d3f78d18b23a79a599968707d2b67fe44d58/packages/adapters/codex-local/src/server/codex-args.ts#L46-L61) can still enable network access in a writable workspace. Verify the effective approval policy, workspace boundaries and allowed network destinations before using real material. If they cannot be verified, keep the trial manual.
 
 ## 8. Crosscutting concepts
 

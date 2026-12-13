@@ -4,12 +4,9 @@ The first unit of research is one argument in a Portuguese-language post. Keep t
 
 ## Manual trial
 
-1. Select one accessible post. Record its title, author if shown, canonical URL, access date and a stable locator such as heading and paragraph number. Keep any permitted excerpt in private working notes.
-2. Ask a reader to write a conclusion and numbered premises. Mark each premise as explicit or inferred. Attach a locator to every claim attributed to the author. Save this baseline.
-3. Give a second reader the same passage and baseline. Ask which inference is least supported and what alternative reading the text allows.
-4. Have a reviewer compare both readings with the source. Record corrections, remaining disagreements and a decision to accept, revise or block. Acceptance is for internal research only.
+Use the [source guide](source-discovery.md) to select a passage and the [research protocol](research-protocol.md) to record the reader's argument, the critic's objection and a human decision. Keep the original reading for comparison.
 
-Advance when another person can recover the passage and explain the decision from the record. If the source is inaccessible, record the blocker and use a clearly labeled invented passage only to test the procedure.
+Advance when the reviewer confirms all [acceptance criteria](research-protocol.md#acceptance-criteria). If the source is inaccessible, record the blocker and use a clearly labeled invented passage only to test the procedure.
 
 ## Incremental delivery
 
