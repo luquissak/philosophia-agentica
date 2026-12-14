@@ -4,18 +4,20 @@ Copy this file to authorized private storage before filling it in. Keep original
 
 ## Plan signed before B
 
-- Trial ID, date, manual or orchestrated, prior trial ID and reason for retry
+- Trial ID, date, mode (EXP-000 / EXP-001 / EXP-002), prior trial ID and reason for retry
 - Research question, pilot question in Portuguese, neutral task question, unit of analysis and rationale for passage selection
 - Reader, independent critic, operator, human evaluator and second verifier IDs
 - Protocol commit, prompt and rubric versions, planned order, masking plan and known limitations
-- Source ID and version, title, author if shown, canonical URL, publication or revision date, access date, export ID
-- Permission evidence and scope for retention, quotation and model transfer separately, retention deadline and access list
+- Private source ID and version, provisional title, author, subject, provenance, receipt date, URL and publication or export details if applicable
+- Permission evidence for retention, quotation, chosen AI service and disclosure separately, retention deadline and access list
 - Immutable snapshot reference, SHA-256, paragraph range, extraction steps, exact numbered passage reference and SHA-256
 - Hash and locator checks at handoff and at review, verifier, time, result and action on discrepancy
-- Model and revision, reasoning and sampling settings, context and tool policy, uncontrolled settings, approval for transfer and usage, [preflight record](preflight.md) and expiry conditions if applicable
+- EXP-001 only — approved account type and client, visible model selection, memory, history, personalization, tools, retention, hidden settings, accepted measurement gaps and five-send cap
+- EXP-002 only — model and revision, reasoning and sampling settings, context and tool policy, [preflight record](preflight.md) and expiry conditions
+- Human start authorization — signer, date, mode and trial ID, permitted inputs, destination, limits, hold or proceed and reasons
 - Plan owner, timestamp and frozen plan reference
 
-Define the same limits for both tasks on each paired row. Use minutes and words for people, seconds and tokens for models.
+Define the same limits for both tasks on each paired row. Record units. Use time and words in EXP-000 and EXP-001, time and tokens in EXP-002. Mark unenforceable token caps in EXP-001 as unavailable. Hold if they are mandatory.
 
 | Task | Time ceiling | Output words or tokens | Input token ceiling including history |
 | --- | --- | --- | --- |
@@ -25,7 +27,7 @@ Define the same limits for both tasks on each paired row. Use minutes and words 
 
 ## Original work
 
-Retain each version separately. Include the exact supplied instructions and inputs with each private reference. For automation, log the issue, run, session and workspace IDs. Record start and finish times, failures, exposure to other outputs and deviations.
+Retain each version separately. Include the exact supplied instructions and inputs with each private reference. For EXP-002, log the issue, run, session and workspace IDs. Record start and finish times, failures, exposure to other outputs and deviations.
 
 | ID | Required inputs beyond passage | Role and attempt | Version and private reference | Timing and exceptions |
 | --- | --- | --- | --- | --- |
@@ -35,9 +37,21 @@ Retain each version separately. Include the exact supplied instructions and inpu
 | RS | B and CS | | | |
 | RI | B and CI | | | |
 
+### EXP-001 handoff log
+
+Use local aliases only. Record the verified branch point before CS. For each send note the visible model, controls, input word count, verification time, operator and deviations. Attach private references to the exact messages and unedited replies above.
+
+| Send | Destination | Visible history before sending | Operator check |
+| --- | --- | --- | --- |
+| B | Reader S | Empty | |
+| CS | Reader S | Through B only | |
+| CI | Separate critic | Empty | |
+| RS | Reader S | B and CS | |
+| RI | Reader I | Branch through B only | |
+
 ## Resources
 
-For each attempt, include elapsed time, manual words or model tokens, and reported cost with currency when available. Use unknown for unreported charges. Count B once. Keep human review work below.
+For each attempt, include elapsed time, output words or reported tokens, and reported cost with currency when available. For EXP-001 mark undisclosed token counts and charges unknown, including affected subtotals. Record the basis of any measurement. Count B once. Keep human review work below.
 
 | Task or subtotal | Elapsed | Words | Input tokens | Output tokens | Other billed usage and cost |
 | --- | --- | --- | --- | --- | --- |
@@ -81,5 +95,6 @@ Record scores on masked copies when feasible. Preserve the original score sheet,
 
 - H sign-off — reviewer, date, exact F version if accepted, [accept / revise / block](research-protocol.md#acceptance-criteria), grounds, missing evidence and next action
 - Independent record check — verifier, date, recovered references and exceptions
-- Stage 0 only — missing-input rehearsal outcome, method defects, [advance or hold](roadmap.md#stage-0), human owner, date and rationale
+- EXP-000 only — missing-input rehearsal outcome, method defects and [Stage 0](roadmap.md#stage-0) sign-off
+- Human progression decision — current mode, intended next step, evidence, unresolved limits, advance or hold, signer, date and rationale. Record any new start authorization separately.
 - Research publication — separate authorization reference if granted, otherwise private
