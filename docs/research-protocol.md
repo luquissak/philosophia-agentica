@@ -1,4 +1,4 @@
-# First experiment · Reading an argument
+# Research protocol · Reading an argument
 
 **Research question** — Can a multi-agent organization interpret, challenge and reconstruct philosophical arguments in a grounded, traceable and intellectually relevant manner?
 
@@ -6,9 +6,9 @@
 
 ## Before reading
 
-1. Choose the mode in the [roadmap](roadmap.md). **Stage 0** uses people, paper or private files and a clock. The later orchestrated study requires a new trial ID, fresh authorization and the [safety checks](preflight.md). Never pool the two studies.
+1. Select one [mode and its human gates](roadmap.md). EXP-000 validates the method with people, EXP-001 uses human-coordinated ChatGPT sessions and EXP-002 studies Paperclip and Codex orchestration. Give each trial a fresh ID, baseline and private record. Never pool modes or pass outputs between trials.
 2. A human verifies [permissions and exact source bytes](source-discovery.md#private-snapshot). Fix one contiguous passage with enough context, one neutral task question and one locator scheme. If rights, context or the digest cannot be verified, record **block** and stop.
-3. Copy the [record template](experiment-record.md) outside Git. Before seeing outputs, register the roles, order, source and passage digests, protocol commit, [prompt](agent-prompts.md) and [rubric](evaluation-rubric.md) versions and limits. Use a reader, a different critic and a human evaluator who produced none of the readings or critiques. The evaluator withholds feedback until scoring is complete.
+3. Copy the [record template](experiment-record.md) outside Git. Before seeing outputs, register the roles, order, source and passage digests, protocol commit, [prompt](agent-prompts.md) and [rubric](evaluation-rubric.md) versions and limits. Use a reader, a different critic and a human evaluator who produced none of the readings or critiques. The evaluator withholds feedback until scoring is complete. A human must sign and date the start decision for this mode, version, transfer scope and limits before B. A missing decision means hold.
 
 ## Conditions
 
@@ -20,16 +20,23 @@ Make one baseline and freeze it. Keep each critique and revision as a separate v
 | S · Single-agent self-critique | The original reader challenges B (**CS**) and revises B using only CS (**RS**). | **RS** with **CS** |
 | I · Independent multi-agent criticism | A separate critic challenges B (**CI**). The original reader revises B using only CI (**RI**). | **RI** with **CI** |
 
-**Manual sequence.** Keep B unchanged. Have the reader write CS and the independent critic write CI separately, with no discussion. Seal both before either revision. Have the reader produce RS before disclosing CI, then remove CS and RS from view and supply B and CI for RI. Log possible memory and order effects. A person cannot reset their memory. Stage 0 tests the instructions and handoffs only.
+**EXP-000 · Human only.** Keep B unchanged. Have the reader write CS and the independent critic write CI separately, with no discussion. Seal both before either revision. Have the reader produce RS before disclosing CI, then remove CS and RS from view and supply B and CI for RI. Log possible memory and order effects. A person cannot reset their memory. Stage 0 tests the instructions and handoffs only.
 
-**Later model sequence.** Preserve the original reader's post-B state for two isolated continuations. In S the reader critiques and revises its own work. In I start a new critic identity and session with the passage and B, without the reader's history. Give CI to the other post-B reader continuation. Neither continuation can see the other branch, evaluator notes or later versions. Verify that the runtime can isolate and restore the same starting context before using it. If it cannot, mark the comparison blocked. Session resumption alone does not demonstrate this property.
+**EXP-001 · Human-supervised ChatGPT.** Follow the [mobile guide](exp-001-mobile.md). The operator sends one request at a time. Freeze B in the reader chat and branch from its exact reply before any criticism. Continue the original chat for CS and RS. Collect CI from a fresh critic conversation with only the common task inputs and B. Give the reader branch B and CI for RI. Save both objections before either revision. The branch must display the same conversation through B and nothing later. If unavailable, hold. A new reader prompted to imitate the original changes the condition.
+
+Here “independent” describes the critic's assigned information. Shared model biases, service routing, account memory and unseen context can correlate responses. The visible chat history is the extent of the isolation check. The reader in S has written its own critique, while the reader in I receives one from elsewhere. Report this history difference and possible anchoring when interpreting the comparison.
+
+**EXP-002 · Automated orchestration.** Require [preflight](preflight.md) and separate authorization. Preserve the original reader's post-B state for two isolated continuations. In S the reader critiques and revises its own work. In I start a new critic identity and session with the passage and B, without the reader's history. Give CI to the other post-B reader continuation. Neither continuation can see the other branch, evaluator notes or later versions. Verify that the runtime can isolate and restore the same starting context before using it. If it cannot, mark the comparison blocked. Session resumption alone does not demonstrate this property.
 
 ## Controls and costs
 
 - Use the same Portuguese task text and output format for both criticisms and the same revision instructions. The intended difference is who generated the objection. Freeze the input and instructions across branches. No outside retrieval, coaching or extra round.
-- Set numeric ceilings in advance. For people use minutes and output words per task. For models pin the same model revision, reasoning and sampling settings, tool policy and context limits for every role. Use identical input and output token caps and wall time for CS and CI, and another matched set for RS and RI. Include retained history in accounting. Log any setting the operator cannot control.
+- Set numeric ceilings in advance. Match limits within each pair (CS and CI, RS and RI). In EXP-000 use minutes and output words per task.
+- In EXP-001 allow **one send per task, five total**. Time each task from send to completion. Count words separated by whitespace. Record elapsed time, input and output words, visible model label and settings for every turn. Keep the same selection throughout. Versions, sampling, context truncation and backend changes may be hidden.
+- For EXP-001, distinguish observations from estimates. Word counts and elapsed time do not measure token consumption or compute. Record tokens and charges only if reported. A subscription price cannot establish a per-turn cost. Mark missing values **unknown**, never zero. Proceed only when a human approved these measurement gaps in advance and the actual exposure is within authorized limits. If a hard token or cost ceiling cannot be enforced, hold before transfer.
+- In EXP-002 pin the same model revision, reasoning and sampling settings, tool policy and context limits for every role. Use identical input and output token caps and wall time for CS and CI, and another matched set for RS and RI. Include retained history in accounting. Log any setting the operator cannot control.
 - **I versus S** is the primary comparison. Each gets one critique and one revision. **S versus B** and **I versus B** describe change after additional work. B has its own recorded budget and is generated once. Charge its usage once, then report CS + RS and CI + RI separately. Record actuals even when below the ceilings. Keep human review minutes and interventions separate from model usage.
-- Stop on a missing artifact, leaked input, premature correction, timeout, budget overrun or unknown model usage. Retain failed attempts and reasons. A corrected retry needs a new linked trial ID and a fresh decision. Never select the best attempt.
+- Stop on a missing artifact, leaked input, premature correction, timeout, budget overrun, change of model or use of unapproved tools, or unknown EXP-002 usage. Retain failed attempts and reasons. A corrected retry needs a new linked trial ID and a fresh decision. Never select the best attempt.
 
 ## Citations and custody
 

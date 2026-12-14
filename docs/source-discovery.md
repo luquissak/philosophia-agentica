@@ -1,6 +1,6 @@
-# Finding a passage from Reflexões do Filósofo
+# Source registration and discovery
 
-**Recommended first step** — Use one public post that a human can lawfully read and verify, or request a single authorized export from the publisher. Keep the material private. The [first experiment](research-protocol.md) needs one argument with enough context to check the inference.
+For a researcher-supplied original, use [private registration](#private-snapshot) directly. No public URL, blog access or external lookup is needed. The following discovery notes apply only to public posts.
 
 ## What we could verify
 
@@ -26,12 +26,16 @@ Respect site terms, robots directives and rate limits. Stop on a denial or chall
 
 ## Private snapshot
 
-Before using a real article in Stage 0, obtain permission to retain a fixed copy for verification. If that permission is absent, stop. Record the metadata above, permission evidence, authorized readers and retention deadline in the [private record](experiment-record.md).
+For any mode, register the source **outside the repository** in the [private record](experiment-record.md). Record local ID, version, provisional title, author, subject, provenance, receipt date, authorized readers and retention period. Mark URL and publication date inapplicable for an unpublished original. Keep permission evidence with separate fields for retention, quotation, processing in the selected service, and public disclosure. Deny release unless specifically authorized.
+
+If only metadata is available, mark the bytes and digests pending. Do not reconstruct the text, search for it or hash the title. Before proceeding, a human must confirm the exact privately delivered version and permission to retain it. Follow the applicable service and device privacy requirements.
 
 1. Preserve the exact approved snapshot or export bytes as an immutable version in private storage outside the checkout. Use a write-protected original with version history. Assign a source ID and version. Keep any later edits as new versions.
-2. Derive one Portuguese passage once. Preserve headings and paragraph boundaries, add stable paragraph identifiers and document extraction, encoding and any formatting changes. Freeze the exact numbered passage supplied to every role as a second file. Map each locator back to the original.
+2. Prepare a single UTF-8 plain-text passage in Portuguese. Preserve headings and paragraph boundaries, use a single labeled section if there is no heading, add stable paragraph identifiers and document extraction, encoding and any formatting changes. Freeze the exact numbered passage supplied to every role as a second file. Map each locator back to the original.
 3. Compute a SHA-256 digest of each file as bytes. Record the two 64-character hexadecimal digests with their respective versions. A digest detects a change relative to the recorded copy. It cannot establish authorship or permission.
 4. Before distribution and again at review, recompute both hashes against the original private manifest, check permissions and resolve each locator. On mismatch, missing evidence or expired permission, block use. Preserve the expected digest while investigating. A changed input requires a new version and trial.
+
+On a phone, use a trusted offline file checksum utility with SHA-256, or have an authorized operator verify the files locally before transfer and again after copying to the device. Never paste text into a web hashing service. Verify the files themselves, including line endings. Check pasted text and paragraph labels against the verified file separately. File hashes cannot verify what a chat service ultimately receives.
 
 For example, in a private Linux directory with the two files named as below, create the manifest once. Preserve it separately from editable copies. The second command verifies both files against that manifest.
 

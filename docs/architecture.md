@@ -14,11 +14,11 @@ The first [experiment](research-protocol.md) narrows this question to distinguis
 
 ## 3. Context and scope
 
-A human obtains a permitted passage from [Reflexões do Filósofo](https://reflexoesdofilosofo.blog.br/) and controls a private evidence store. Only approved inputs cross into each role's workspace. The evaluator receives read-only copies and the original passage. Only humans authorize transfer, adjudication and release. Later, Paperclip would coordinate work and Codex would execute bounded tasks.
+A human registers an authorized private original or a permitted public passage and controls a private evidence store. Only approved inputs cross into each role's workspace. The evaluator receives read-only copies and the original passage. Only humans authorize transfer, adjudication and release. Later, Paperclip would coordinate work and Codex would execute bounded tasks.
 
 ## 4. Solution strategy
 
-Run the same protocol first by hand and later as a separate orchestration study. Preserve one baseline per trial. Change who criticizes it while matching the work allowed in each branch. Compare the frozen outputs before human editing. Record manual carryover and model context differences as limitations.
+Keep [three modes](roadmap.md) separate. EXP-000 validates the procedure with people. EXP-001 studies human-coordinated ChatGPT handoffs. EXP-002 studies automated orchestration. Preserve one baseline per trial. Change who criticizes it while matching the work allowed in each branch. Compare the frozen outputs before human editing. Record manual carryover and model context differences as limitations.
 
 ## 5. Building blocks
 
@@ -40,7 +40,7 @@ Reviewed [Paperclip at ca11d3f](https://github.com/luquissak/paperclip/tree/ca11
 
 ## 6. Runtime view
 
-The following dependencies apply in both modes. Every task also receives the same passage. The [protocol](research-protocol.md#conditions) specifies disclosure order and role boundaries.
+The following dependencies apply in all three modes. Every task also receives the same passage. The [protocol](research-protocol.md#conditions) specifies disclosure order and role boundaries.
 
 ```text
                      +-- reader critique CS ------> reader revision RS from B + CS
@@ -50,11 +50,15 @@ Frozen baseline B ---|
 B, CS, RS, CI, RI --> human scores E (locked) --> adjudication H --> final reading F
 ```
 
-For a later Paperclip trial, use a project per study and link tasks by trial, condition and attempt ID. Give the reader two isolated continuations from B. The critic receives no reader session history. Preserve the assignment and exact input versions privately. If execution loses context, mixes branches or times out, stop the comparison and retain the attempt. A silent retry cannot count as the original run.
+**EXP-001.** A human handles every transfer in the [mobile guide](exp-001-mobile.md). At B, preserve a reader branch for RI before continuing the original with CS. A fresh critic receives only the approved common inputs and B. Preserve CI before either revision. Send CS only to the original reader and CI only to the reader branch. No participant receives the evaluator’s notes.
+
+**EXP-002.** For a later Paperclip trial, use a project per study and link tasks by trial, condition and attempt ID. Give the reader two isolated continuations from B. The critic receives no reader session history. Preserve the assignment and exact input versions privately. If execution loses context, mixes branches or times out, stop the comparison and retain the attempt. A silent retry cannot count as the original run.
 
 ## 7. Deployment view
 
-Stage 0 uses private files, human participants and a clock. A future local installation would use a loopback-only Paperclip server, embedded PostgreSQL and the stock Codex adapter. Keep role workspaces separate from each other, the private archive and upstream checkout. Only the operator distributes approved copies.
+EXP-000 uses private files, human participants and a clock. EXP-001 adds a phone or browser and an external ChatGPT service. The operator checks account, retention, personalization and clipboard settings. Transfer only the approved passage, minimal source label, instructions and assigned outputs. Keep the manifest, permissions, scores and complete record in private storage.
+
+EXP-002 alone requires the following deployment controls. A future local installation would use a loopback-only Paperclip server, embedded PostgreSQL and the stock Codex adapter. Keep role workspaces separate from each other, the private archive and upstream checkout. Only the operator distributes approved copies.
 
 **Preflight for the proposed CLI deployment.** At the reviewed revision, the [adapter policy](https://github.com/luquissak/paperclip/blob/ca11d3f78d18b23a79a599968707d2b67fe44d58/packages/adapters/codex-local/src/index.ts#L20-L41) can bypass approvals and sandboxing by default. Explicitly set `dangerouslyBypassApprovalsAndSandbox` to `false` for each role. The [CLI argument builder](https://github.com/luquissak/paperclip/blob/ca11d3f78d18b23a79a599968707d2b67fe44d58/packages/adapters/codex-local/src/server/codex-args.ts#L46-L61) can still enable network access in a writable workspace. Verify the effective approval policy, workspace boundaries and allowed network destinations before using real material. If they cannot be verified, keep the trial manual.
 
@@ -67,7 +71,8 @@ Use source ID, version, SHA-256 and fixed paragraph locators for provenance. Tre
 ## 9. Architecture decisions
 
 - **Validate the method manually first.** This delays installation and separates procedure defects from orchestration failures. Give automated trials their own baselines.
-- **Use explicit handoffs and isolated continuations.** This prevents one revision from becoming the other branch's starting point. Restoring identical context must be verified before a model comparison.
+- **Use visible handoffs in EXP-001.** Branching at B keeps the other revision out of the visible conversation. It cannot establish hidden-state isolation. Record the verified history, observable settings and unavailable measurements. Stop if branching is unsupported.
+- **Verify restoration in EXP-002.** Require evidence of isolated continuations from the same starting state before automation. Mobile observations cannot satisfy this check.
 - **Keep private inputs immutable.** Reproducible locators require authorized retention and integrity checks. A changed source creates a new trial.
 - **Separate scoring from editing.** The evaluator locks E before H and F. Human corrections belong to the final reading and leave the comparison intact.
 - **Reuse the stock adapter.** Version drift can change effective permissions. Pin versions and repeat the checks when configuration changes.
@@ -79,12 +84,13 @@ Use source ID, version, SHA-256 and fixed paragraph locators for provenance. Tre
 | Access, permission or hash check fails | No handoff. Retain the blocker privately. |
 | An objection concerns an implicit premise | Trace the objection to B and its locator, preserve the response and record dissent in H. |
 | A model continuation receives the other branch's revision | Stop, preserve evidence of contamination and require a new trial. |
-| A session is lost, usage is unknown or a control lacks evidence | Stop execution and preserve the incomplete attempt for human review. |
+| A session is lost, EXP-002 usage is unknown or a required control lacks evidence | Stop execution and preserve the incomplete attempt for human review. |
+| ChatGPT hides token or cost data | Record unknown. Hold if the human did not approve this gap or a mandatory ceiling cannot be enforced. |
 | The reviewer repairs an unsupported claim | The change appears in F with a reason. The original score and attribution count remain in E. |
 
 ## 11. Risks and technical debt
 
-The human reader may remember earlier work. Model roles may share biases. Identical budgets cannot ensure identical attention. The [roadmap](roadmap.md) limits conclusions to exploratory comparisons and feasibility. Source rights, state isolation, effective controls and runtime costs remain unverified.
+The human reader may remember earlier work. ChatGPT roles may share training biases and account memory. Routing, model versions and sampling settings may change invisibly. Matched time and word limits cannot establish equal token use, cost or attention. The [roadmap](roadmap.md) limits conclusions to exploratory comparisons and feasibility. Check rights per source. State isolation, effective runtime controls and operating costs remain unverified.
 
 ## 12. Glossary
 
